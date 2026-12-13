@@ -1,7 +1,7 @@
 ---
-title: "Enemies that chase"
+title: "Enemies that chase (and a flip-flop)"
 date: 2022-12-12
-summary: "Making a character actually walk the path, then many of them, then cleaning up the code that grew along the way."
+summary: "A character learns to walk, then there are many of them, then I refactor the 320-line monster I just made. Also, one boolean has an identity crisis."
 tags: ["project"]
 status: "draft"
 period:
@@ -14,9 +14,9 @@ commits:
 reconstructed: true
 generated: true
 ---
-December is where the path turns into movement. In "add move" the script starts walking a node along the computed path, and the map itself changes in the same commit. The same commit also flips `dontCrossCorners` from `true` to `false`.
+December is where the blue line finally gets someone to walk on it. In "add move" the script starts pushing a node along the computed path, and I touch the map too, because of course I do. The same commit also flips `dontCrossCorners` from `true` to `false`. Remember that, it comes back.
 
-Then "move enemy" adds the pieces that make it look alive. The movement is a tween from tile to tile, and when one tween finishes the next path is computed and the next tween starts:
+Then "move enemy" makes it look alive. The movement is a tween from tile to tile, and when one finishes the next path is computed and the next tween starts. Walk, think, walk, think, like a tourist with no map:
 
 ```ts
 startFollowingPath() {
@@ -41,10 +41,10 @@ startFollowingPath() {
 }
 ```
 
-The script also knows which way it is moving (up, down, left, right) and hands that to an `AnimationManager`, so the right animation plays. In the same commit `dontCrossCorners` goes back to `true`. I read the two flips as an experiment: with corners allowed, characters probably cut through wall corners, so I put it back.
+It also keeps track of which way it's going (up, down, left, right) and tells an `AnimationManager`, so the right animation plays. And `dontCrossCorners` goes back to `true` in the very same commit. Eight days, one flip, one flip back. My reading: with corners allowed the characters probably started cutting through walls like ghosts, and I went "ah. no."
 
-"Multiple enemies" is the biggest step of the month, with 9 files and about 700 lines added. The script is renamed to `EnemyBehavior.ts`, and an `Enemy` prefab and an `EnemyManager` appear. One enemy becomes many.
+Then comes "multiple enemies", the biggest step of the month: 9 files, about 700 lines added. The script gets renamed to `EnemyBehavior.ts`, and an `Enemy` prefab and an `EnemyManager` show up. One enemy becomes many. Many enemies are, as it turns out, many times the code.
 
-Later that same day, on the evening of 12 December, a refactor lands. `EnemyBehavior.ts`, which had grown to about 320 lines, goes away. Its job is split into `Enemy.ts` (the character) and `PathFinding.ts` (the grid and the search). This is the shape the project keeps from here on.
+And then, that same evening (12 December, 23:30, the hour of questionable decisions), I look at `EnemyBehavior.ts`, now about 320 lines of everything-in-one-place, and decide it has to go. Its job gets split into `Enemy.ts` (the character) and `PathFinding.ts` (the grid and the search). The file I created that morning is deleted by night. It lived a short, intense life. The project keeps this shape from here on.
 
-The chapter ends with several enemies chasing the player and code that is easier to explain.
+Chapter ends with several enemies chasing the player and code I can actually explain. Progress.

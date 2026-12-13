@@ -1,7 +1,7 @@
 ---
-title: "Build and write-up"
+title: "A month of silence and a commit called \"update\""
 date: 2023-02-20
-summary: "Packaging the demo as a web build, then a README with a preview and a link to the blog article."
+summary: "Packaging the demo for the web, then a README, then one more commit with the message \"update\" for a single changed line."
 tags: ["project"]
 status: "draft"
 period:
@@ -14,8 +14,8 @@ commits:
 reconstructed: true
 generated: true
 ---
-After a month of silence, "build game" (18 January 2023) makes the demo shippable: a web-desktop build template, an idle animation and a project icon.
+Then a month of nothing. On 18 January 2023 "build game" shows up and makes the demo shippable: a web-desktop build template, an idle animation and a project icon. The demo goes from "works on my machine" to "works on a machine".
 
-The last two commits, a month later on 20 February, are about explaining it. The first adds a preview screenshot and a README, and the `package.json` suggests the deploy route: a `gh-pages` script that publishes the `build/web-desktop` folder. The second is a one-line README change.
+A month later, 20 February, I finally explain what I made. The first commit adds a preview screenshot and a README, and `package.json` shows the deploy route: a `gh-pages` script that publishes `build/web-desktop`. The second commit changes exactly one line of the README and is called... "update". Of course it is. Great commit message, 10/10, tells you absolutely nothing.
 
-The README links to a live demo and to an article on my blog, so the code was meant to be read together with the text. I do not know from the commits what I learned writing it, so this chapter stays short.
+The README links to a live demo and to a blog article, so the code was meant to be read together with the text. What I learned writing it, the commits don't say, and I'm not going to pretend I remember. Short chapter. Sometimes that's all the story there is.

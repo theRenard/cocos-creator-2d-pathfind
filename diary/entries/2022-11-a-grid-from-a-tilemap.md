@@ -1,7 +1,7 @@
 ---
-title: "A grid from a tilemap"
+title: "Two \"first commits\" and a very red grid"
 date: 2022-11-29
-summary: "From an empty Cocos project to a first A* path computed on a grid built from the Tiled map."
+summary: "I committed \"first commit\" twice, then taught a tilemap to become a grid for A*. Debug colours included."
 tags: ["project"]
 status: "draft"
 period:
@@ -14,11 +14,11 @@ commits:
 reconstructed: true
 generated: true
 ---
-The project starts on 18 November 2022 with one big drop of 47 files: a scene, a "Boy" sprite sheet and an urban Tiled map. The first two commits are both called "first commit", so the first is really the scaffold and the second is where the idea starts to exist.
+18 November 2022. I drop 47 files into git in one go (a scene, a "Boy" sprite sheet, an urban Tiled map) and call it "first commit". Eleven days later I do it again. Same message, second "first commit". Either I forgot the first one counted, or the first one was just moving boxes and the second is where the idea actually shows up. Let's go with the second one.
 
-That second commit is the one that matters. It rewrites `Pathfinding.ts`, and the approach is clear: take the Tiled layer, turn it into a matrix where `0` is walkable and `1` is blocked, hand the matrix to the `pathfinding` library, and run A* on it.
+That second "first commit" rewrites `Pathfinding.ts`, and the plan is simple: take the Tiled layer, turn it into a matrix where `0` is walkable and `1` is a wall, hand it to the `pathfinding` library and let A* do the thinking. Someone else's algorithm, my name on the demo. Perfect.
 
-Everything starts blocked, and only the tiles that actually exist in the layer are opened up:
+The trick is to be pessimistic: everything starts blocked, and only the tiles that really exist in the layer get opened up:
 
 ```ts
 createMatrix() {
@@ -40,7 +40,7 @@ populateMatrixFromVerticesData() {
 }
 ```
 
-Then the grid and the finder are plain library calls:
+After that the grid and the finder are just library calls, which is the nicest kind of code to write:
 
 ```ts
 finder: PF.AStarFinder = new PF.AStarFinder({
@@ -53,8 +53,8 @@ createGrid() {
 }
 ```
 
-The path is recomputed every second with `setInterval`, so a moving target is followed.
+And the path is recomputed every second with `setInterval`. Elegant? No. Does it follow a moving target? Yes. Moving on.
 
-I seem to have wanted to *see* what was happening, because the same commit adds a debug mode. It draws the grid over the map with `Graphics`: red for blocked tiles, green for walkable ones, blue for the current path. Nothing in the commit message says so, but the amount of debug code suggests that getting the tile coordinates to line up with the world coordinates was the hard part.
+The same commit also adds a debug mode, which says a lot about how that went. It paints the grid over the map with `Graphics`: red for walls, green for floor, blue for the path. Nobody writes that much debug drawing for fun, so my guess (the commit won't confess) is that lining up tile coordinates with world coordinates fought back.
 
-The chapter ends with a path that is computed and visible, but nobody walks along it yet.
+End of the chapter: a beautiful blue path across a red and green map. Nobody walks on it yet. It's a very expensive screensaver.

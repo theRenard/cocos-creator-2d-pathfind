@@ -15,9 +15,9 @@ reconstructed: true
 generated: true
 cover: "assets/pathfinding-preview.png"
 ---
-Then a month of nothing. On 18 January 2023 I build the game for the web and the demo becomes shippable: a web-desktop build template, an idle animation and a project icon. The demo goes from "works on my machine" to "works on a machine".
+Time to ship it. I build the game for the web and the demo becomes shippable: a web-desktop build template, an idle animation and a project icon. The demo goes from "works on my machine" to "works on a machine".
 
-A month later, 20 February, I finally explain what I made. First a preview screenshot and a README, and `package.json` shows the deploy route: a `gh-pages` script that publishes `build/web-desktop`. Then one last tweak that changes exactly one line of the README, labelled... "update". Of course it is. 10/10 label, tells you absolutely nothing.
+Then I finally explain what I made. First a preview screenshot and a README, and `package.json` shows the deploy route: a `gh-pages` script that publishes `build/web-desktop`. Then one last tweak that changes exactly one line of the README, labelled... "update". Of course it is. 10/10 label, tells you absolutely nothing.
 
 ![The cover image from the README: a path across a city map, in big pixel letters.](assets/pathfinding-preview.png)
 

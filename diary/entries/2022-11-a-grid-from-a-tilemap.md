@@ -14,7 +14,7 @@ commits:
 reconstructed: true
 generated: true
 ---
-18 November 2022. I save 47 files in one go (a scene, a "Boy" sprite sheet, an urban Tiled map) and label it "first version". Eleven days later I do it again, same label. Either I forgot the first one counted, or the first one was just moving boxes and the second is where the idea actually starts. Let's go with that.
+I save 47 files in one go (a scene, a "Boy" sprite sheet, an urban Tiled map) and label it "first version". Then I do it again, same label. Either I forgot the first one counted, or the first one was just moving boxes and the second is where the idea actually starts. Let's go with that.
 
 That second round rewrites `Pathfinding.ts`, and the plan is simple: take the Tiled layer, turn it into a matrix where `0` is walkable and `1` is a wall, hand it to the `pathfinding` library and let A* do the thinking. Someone else's algorithm, my name on the demo. Perfect.
 

@@ -14,7 +14,7 @@ commits:
 reconstructed: true
 generated: true
 ---
-December is where the blue line finally gets someone to walk on it. The script starts pushing a node along the computed path, and I touch the map too, because of course I do. In the same breath I flip `dontCrossCorners` from `true` to `false`. Remember that, it comes back.
+This is where the blue line finally gets someone to walk on it. The script starts pushing a node along the computed path, and I touch the map too, because of course I do. In the same breath I flip `dontCrossCorners` from `true` to `false`. Remember that, it comes back.
 
 Then it starts looking alive. The movement is a tween from tile to tile, and when one finishes the next path is computed and the next tween starts. Walk, think, walk, think, like a tourist with no map:
 
@@ -41,10 +41,10 @@ startFollowingPath() {
 }
 ```
 
-It also keeps track of which way it's going (up, down, left, right) and tells an `AnimationManager`, so the right animation plays. And `dontCrossCorners` goes back to `true` right there. Eight days, one flip, one flip back. My reading: with corners allowed the characters probably started cutting through walls like ghosts, and I went "ah. no."
+It also keeps track of which way it's going (up, down, left, right) and tells an `AnimationManager`, so the right animation plays. And `dontCrossCorners` goes back to `true` right there. One flip, one flip back. My reading: with corners allowed the characters probably started cutting through walls like ghosts, and I went "ah. no."
 
-Then comes the biggest step of the month: more than one enemy, 9 files touched, about 700 lines added. The script gets renamed to `EnemyBehavior.ts`, and an `Enemy` prefab and an `EnemyManager` show up. One enemy becomes many. Many enemies are, as it turns out, many times the code.
+Then comes the biggest step so far: more than one enemy, 9 files touched, about 700 lines added. The script gets renamed to `EnemyBehavior.ts`, and an `Enemy` prefab and an `EnemyManager` show up. One enemy becomes many. Many enemies are, as it turns out, many times the code.
 
-And then, that same evening (12 December, 23:30, the hour of questionable decisions), I look at `EnemyBehavior.ts`, now about 320 lines of everything-in-one-place, and decide it has to go. Its job gets split into `Enemy.ts` (the character) and `PathFinding.ts` (the grid and the search). The file I created that morning is deleted by night. It lived a short, intense life. The project keeps this shape from here on.
+And then, at an hour of questionable decisions, I look at `EnemyBehavior.ts`, now about 320 lines of everything-in-one-place, and decide it has to go. Its job gets split into `Enemy.ts` (the character) and `PathFinding.ts` (the grid and the search). The file I had just created is gone almost as fast as it appeared. It lived a short, intense life. The project keeps this shape from here on.
 
 Chapter ends with several enemies chasing the player and code I can actually explain. Progress.

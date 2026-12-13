@@ -3,7 +3,7 @@ title: "Teaching a map to think"
 date: 2022-11-29
 summary: "A tilemap becomes a grid, A* finds a path across it, and everything is painted red and green so I can believe it."
 tags: ["project"]
-status: "draft"
+status: "published"
 period:
   from: 2022-11-18
   to: 2022-11-29

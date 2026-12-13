@@ -3,7 +3,7 @@ title: "Ship it, then explain it"
 date: 2023-02-20
 summary: "The demo gets a web build, a README, and one last tweak with a very unhelpful label."
 tags: ["project"]
-status: "draft"
+status: "published"
 period:
   from: 2023-01-18
   to: 2023-02-20

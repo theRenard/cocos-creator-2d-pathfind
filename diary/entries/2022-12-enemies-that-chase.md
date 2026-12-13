@@ -3,7 +3,7 @@ title: "Someone has to walk this path"
 date: 2022-12-12
 summary: "A character learns to walk, then there are many of them, then I refactor the 320-line monster I just made. Also, one boolean has an identity crisis."
 tags: ["project"]
-status: "draft"
+status: "published"
 period:
   from: 2022-12-02
   to: 2022-12-12

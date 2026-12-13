@@ -1,7 +1,7 @@
 ---
-title: "Two \"first commits\" and a very red grid"
+title: "Teaching a map to think"
 date: 2022-11-29
-summary: "I committed \"first commit\" twice, then taught a tilemap to become a grid for A*. Debug colours included."
+summary: "A tilemap becomes a grid, A* finds a path across it, and everything is painted red and green so I can believe it."
 tags: ["project"]
 status: "draft"
 period:
@@ -14,9 +14,9 @@ commits:
 reconstructed: true
 generated: true
 ---
-18 November 2022. I drop 47 files into git in one go (a scene, a "Boy" sprite sheet, an urban Tiled map) and call it "first commit". Eleven days later I do it again. Same message, second "first commit". Either I forgot the first one counted, or the first one was just moving boxes and the second is where the idea actually shows up. Let's go with the second one.
+18 November 2022. I save 47 files in one go (a scene, a "Boy" sprite sheet, an urban Tiled map) and label it "first commit". Eleven days later I do it again, same label. Either I forgot the first one counted, or the first one was just moving boxes and the second is where the idea actually starts. Let's go with that.
 
-That second "first commit" rewrites `Pathfinding.ts`, and the plan is simple: take the Tiled layer, turn it into a matrix where `0` is walkable and `1` is a wall, hand it to the `pathfinding` library and let A* do the thinking. Someone else's algorithm, my name on the demo. Perfect.
+That second round rewrites `Pathfinding.ts`, and the plan is simple: take the Tiled layer, turn it into a matrix where `0` is walkable and `1` is a wall, hand it to the `pathfinding` library and let A* do the thinking. Someone else's algorithm, my name on the demo. Perfect.
 
 The trick is to be pessimistic: everything starts blocked, and only the tiles that really exist in the layer get opened up:
 
@@ -55,6 +55,6 @@ createGrid() {
 
 And the path is recomputed every second with `setInterval`. Elegant? No. Does it follow a moving target? Yes. Moving on.
 
-The same commit also adds a debug mode, which says a lot about how that went. It paints the grid over the map with `Graphics`: red for walls, green for floor, blue for the path. Nobody writes that much debug drawing for fun, so my guess (the commit won't confess) is that lining up tile coordinates with world coordinates fought back.
+I also add a debug mode, which says a lot about how it went. It paints the grid over the map with `Graphics`: red for walls, green for floor, blue for the path. Nobody writes that much debug drawing for fun, so my guess is that lining up tile coordinates with world coordinates fought back.
 
 End of the chapter: a beautiful blue path across a red and green map. Nobody walks on it yet. It's a very expensive screensaver.

@@ -1,7 +1,7 @@
 ---
-title: "A month of silence and a commit called \"update\""
+title: "Ship it, then explain it"
 date: 2023-02-20
-summary: "Packaging the demo for the web, then a README, then one more commit with the message \"update\" for a single changed line."
+summary: "The demo gets a web build, a README, and one last tweak with a very unhelpful label."
 tags: ["project"]
 status: "draft"
 period:
@@ -14,8 +14,8 @@ commits:
 reconstructed: true
 generated: true
 ---
-Then a month of nothing. On 18 January 2023 "build game" shows up and makes the demo shippable: a web-desktop build template, an idle animation and a project icon. The demo goes from "works on my machine" to "works on a machine".
+Then a month of nothing. On 18 January 2023 I build the game for the web and the demo becomes shippable: a web-desktop build template, an idle animation and a project icon. The demo goes from "works on my machine" to "works on a machine".
 
-A month later, 20 February, I finally explain what I made. The first commit adds a preview screenshot and a README, and `package.json` shows the deploy route: a `gh-pages` script that publishes `build/web-desktop`. The second commit changes exactly one line of the README and is called... "update". Of course it is. Great commit message, 10/10, tells you absolutely nothing.
+A month later, 20 February, I finally explain what I made. First a preview screenshot and a README, and `package.json` shows the deploy route: a `gh-pages` script that publishes `build/web-desktop`. Then one last tweak that changes exactly one line of the README, labelled... "update". Of course it is. 10/10 label, tells you absolutely nothing.
 
-The README links to a live demo and to a blog article, so the code was meant to be read together with the text. What I learned writing it, the commits don't say, and I'm not going to pretend I remember. Short chapter. Sometimes that's all the story there is.
+The README links to a live demo and to a blog article, so the code was meant to be read together with the text. What I learned writing it, the history doesn't say, and I'm not going to pretend I remember. Short chapter. Sometimes that's all the story there is.
